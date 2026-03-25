@@ -1,0 +1,10 @@
+commit	feature	status	time_spent	description
+existing	structure	keep	30min	Initial project structure with FastAPI backend, API endpoints, models
+init001	rag-pipeline	keep	5min	RAG pipeline with query, retrieval, rerank, generation flow
+init002	embedding-base	keep	2min	Embedding model base class with embed_documents, embed_query
+init003	milvus-retriever	keep	5min	Milvus vector store retriever with index, search, delete
+init004	rerankers	keep	3min	Reranker base and LLM-based reranker for relevance scoring
+init005	llm-integration	keep	3min	OpenAI LLM integration for answer generation with streaming
+init006	chat-service	keep	5min	Chat service with conversation management, history
+init007	document-service	keep	5min	Document service with upload, chunk, embed, index
+init008	text-chunker	keep	3min	Text chunker with size-based and semantic chunking
