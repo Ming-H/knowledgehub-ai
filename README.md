@@ -1,6 +1,8 @@
 # KnowledgeHub AI
 
-**Enterprise Knowledge Base RAG Platform**
+> Enterprise Knowledge Base RAG Platform - Intelligent Q&A with Document Retrieval
+
+[中文文档](./README_CN.md)
 
 ## Overview
 
@@ -9,112 +11,37 @@ KnowledgeHub AI is an enterprise-grade intelligent knowledge retrieval and Q&A p
 ## Features
 
 ### Core Features (P0)
-- **Document Management**: Support for PDF/Word/Markdown/HTML/TXT uploads
-- **Vector Retrieval**: Semantic similarity search with Top-K results
-- **Intelligent Q&A**: RAG-based natural language Q&A
-- **Knowledge Base Management**: Multi-knowledge base creation with permission isolation
-- **Citation Tracing**: Answers include source references and links
-- **User Authentication**: SSO single sign-on, RBAC permission control
+- **Document Management** - Support for PDF/Word/Markdown/HTML/TXT uploads
+- **Vector Retrieval** - Semantic similarity search with Top-K results
+- **Intelligent Q&A** - RAG-based natural language Q&A
+- **Knowledge Base Management** - Multi-knowledge base creation with permission isolation
+- **Citation Tracing** - Answers include source references and links
+- **User Authentication** - SSO single sign-on, RBAC permission control
 
 ### Enhanced Features (P1)
-- **Knowledge Graph**: Entity relationship extraction and visualization
-- **Hybrid Retrieval**: Keyword + semantic + graph fusion search
-- **Conversation History**: Multi-turn dialogue context memory
-- **Data Source Connectors**: Confluence/Notion/Feishu/Database integration
-- **Open API**: RESTful API for third-party integration
-- **Analytics**: Q&A quality assessment and popular question analysis
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                              Client Layer                                    │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │   Web App   │  │  Mobile App │  │  Desktop    │  │   API Consumers     │ │
-│  │  (React)    │  │  (Flutter)  │  │  (Electron) │  │   (Third-party)     │ │
-│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └──────────┬──────────┘ │
-└─────────┼────────────────┼────────────────┼────────────────────┼────────────┘
-          │                │                │                    │
-          └────────────────┴────────────────┴────────────────────┘
-                                    │
-                          ┌─────────▼─────────┐
-                          │   API Gateway     │
-                          └─────────┬─────────┘
-                                    │
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                              Service Layer                                   │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │   Auth      │  │  Document   │  │  Search     │  │    Chat             │ │
-│  │   Service   │  │  Service    │  │  Service    │  │    Service          │ │
-│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └──────────┬──────────┘ │
-└─────────┼────────────────┼────────────────┼────────────────────┼────────────┘
-          │                │                │                    │
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                              RAG Engine Layer                                │
-│  ┌───────────────────────────────────────────────────────────────────────┐  │
-│  │                        RAG Pipeline                                    │  │
-│  │  ┌─────────┐   ┌─────────┐   ┌─────────┐   ┌─────────┐   ┌─────────┐  │  │
-│  │  │  Query  │ → │ Retrieve│ → │  Rerank │ → │ Prompt  │ → │  LLM    │  │  │
-│  │  │ Parse   │   │  (Vec)  │   │  Model  │   │ Builder │   │ Generate│  │  │
-│  │  └─────────┘   └─────────┘   └─────────┘   └─────────┘   └─────────┘  │  │
-│  └───────────────────────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────────────────┘
-                                    │
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                              Data Layer                                      │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │  PostgreSQL │  │  Milvus     │  │   Neo4j     │  │    Redis            │ │
-│  │  - Metadata │  │  - Vectors  │  │  - Graph    │  │  - Cache/Session    │ │
-│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
-
-## Tech Stack
-
-### Backend
-- **Language**: Python 3.11+
-- **Framework**: FastAPI
-- **Task Queue**: Celery + Redis
-- **Vector DB**: Milvus 2.x
-- **Relational DB**: PostgreSQL 15+
-- **Graph DB**: Neo4j 5.x
-- **Search Engine**: Elasticsearch 8.x
-- **Cache**: Redis 7.x
-
-### AI/ML
-- **Embedding**: BGE-large-zh / M3E
-- **Rerank**: BGE-reranker-v2-m3
-- **LLM**: OpenAI / Qwen / Local LLM
-
-### Frontend
-- **Framework**: React 18 + TypeScript
-- **UI Library**: Ant Design 5.x
-- **State Management**: Zustand
-- **Build Tool**: Vite
+- **Knowledge Graph** - Entity relationship extraction and visualization
+- **Hybrid Retrieval** - Keyword + semantic + graph fusion search
+- **Conversation History** - Multi-turn dialogue context memory
+- **Data Source Connectors** - Confluence/Notion/Feishu/Database integration
 
 ## Quick Start
 
 ### Prerequisites
+
 - Python 3.11+
-- Node.js 18+
-- Docker & Docker Compose
 - PostgreSQL 15+
+- Milvus 2.x (Vector Database)
 - Redis 7+
 
 ### Installation
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd knowledgehub-ai
-
-# Backend setup
 cd backend
 python -m venv venv
 source venv/bin/activate
 pip install -e ".[dev]"
 
-# Copy and configure environment
+# Configure environment
 cp .env.example .env
 
 # Run database migrations
@@ -122,22 +49,55 @@ alembic upgrade head
 
 # Start the development server
 uvicorn src.main:app --reload
-
-# Frontend setup (in another terminal)
-cd ../frontend
-npm install
-npm run dev
 ```
 
 ### Docker Deployment
 
 ```bash
-# Start all services
 docker-compose up -d
-
-# View logs
-docker-compose logs -f
 ```
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                        Client Layer                          │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
+│  │   Web App   │  │  Mobile App │  │   API Consumers     │  │
+│  │   (React)   │  │  (Flutter)  │  │   (Third-party)     │  │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                       RAG Engine Layer                       │
+│  ┌─────────────────────────────────────────────────────────┐│
+│  │                      RAG Pipeline                        ││
+│  │  ┌─────────┐   ┌─────────┐   ┌─────────┐   ┌─────────┐  ││
+│  │  │  Query  │ → │ Retrieve│ → │  Rerank │ → │   LLM   │  ││
+│  │  │  Parse  │   │  (Vec)  │   │  Model  │   │Generate │  ││
+│  │  └─────────┘   └─────────┘   └─────────┘   └─────────┘  ││
+│  └─────────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                        Data Layer                            │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
+│  │  PostgreSQL │  │   Milvus    │  │       Redis         │  │
+│  │  - Metadata │  │  - Vectors  │  │  - Cache/Session    │  │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## RAG Pipeline
+
+The core RAG pipeline follows this flow:
+
+1. **Query Parse** - Understand user intent and extract key information
+2. **Retrieve** - Semantic search in vector database (Milvus)
+3. **Rerank** - Re-order results by relevance
+4. **Generate** - LLM generates answer with citations
 
 ## API Documentation
 
@@ -149,44 +109,26 @@ Once the server is running, access the API documentation at:
 
 ```
 knowledgehub-ai/
-├── backend/                 # Backend service
-│   ├── src/                 # Source code
-│   │   ├── api/             # API routes
-│   │   ├── core/            # Core modules
-│   │   ├── models/          # Database models
-│   │   ├── schemas/         # Pydantic schemas
-│   │   ├── services/        # Business logic
-│   │   ├── rag/             # RAG engine
-│   │   ├── processors/      # Document processors
-│   │   ├── connectors/      # External connectors
-│   │   ├── graph/           # Knowledge graph
-│   │   └── workers/         # Celery tasks
-│   ├── config/              # Configuration
-│   ├── tests/               # Tests
-│   └── alembic/             # Database migrations
-├── frontend/                # Frontend application
-├── deploy/                  # Deployment configs
-├── docs/                    # Documentation
-└── scripts/                 # Utility scripts
+├── backend/
+│   ├── src/
+│   │   ├── api/           # API routes
+│   │   ├── core/          # Core modules
+│   │   ├── models/        # Database models
+│   │   ├── schemas/       # Pydantic schemas
+│   │   ├── services/      # Business logic
+│   │   ├── rag/           # RAG engine
+│   │   │   ├── embeddings/
+│   │   │   ├── retrievers/
+│   │   │   ├── rerankers/
+│   │   │   └── llms/
+│   │   ├── processors/    # Document processors
+│   │   └── connectors/    # External connectors
+│   ├── config/            # Configuration
+│   └── tests/             # Tests
+├── deploy/                # Deployment configs
+├── docs/                  # Documentation
+└── scripts/               # Utility scripts
 ```
-
-## Development Roadmap
-
-### Phase 1: MVP (8 weeks)
-- Basic architecture
-- Document processing
-- Vector retrieval
-- RAG Q&A
-
-### Phase 2: Enhancement (6 weeks)
-- Multi-knowledge base & permissions
-- Hybrid retrieval
-- External connectors
-
-### Phase 3: Advanced Features (6 weeks)
-- Knowledge graph
-- Agent & API
-- Private deployment
 
 ## Success Metrics
 
